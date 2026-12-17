@@ -4,14 +4,15 @@ V ?=
 # Script de ativação do ESP-IDF instalado pelo EIM; usado só se idf.py não estiver no PATH.
 IDF_ACTIVATE ?= $(lastword $(sort $(wildcard $(HOME)/.espressif/tools/activate_idf_v6.0*.sh)))
 
-.PHONY: setup check cad cad-build cad-check renders coupons protocol protocol-check pins pins-check fw-test fw-build mw-test release-print
+.PHONY: setup check cad cad-build cad-check renders coupons protocol protocol-check pins pins-check fw-test fw-build fw-size mw-test docs-check harness-test release-print
 
 setup:
 	test -d .venv || python3 -m venv .venv
 	.venv/bin/python -m pip install -r requirements.txt
 	cd middleware && npm ci
+	git config core.hooksPath .githooks
 
-check: protocol-check pins-check fw-test mw-test cad-check
+check: protocol-check pins-check fw-test mw-test cad-check docs-check harness-test
 
 cad: cad-build cad-check renders
 
@@ -41,7 +42,7 @@ pins-check:
 
 fw-test:
 	mkdir -p build
-	gcc -std=c11 -Wall -Wextra -Werror \
+	gcc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all \
 		-Ifirmware/components/protocol/include -Ifirmware/components/epoch/include \
 		firmware/components/epoch/epoch.c firmware/test_host/test_epoch.c -o build/test_epoch
 	./build/test_epoch
@@ -51,8 +52,18 @@ fw-build:
 	elif [ -n "$(IDF_ACTIVATE)" ]; then bash -c '. "$(IDF_ACTIVATE)" >/dev/null && cd firmware && idf.py build'; \
 	else echo "ESP-IDF v6.0 não encontrado. Instale com: eim install -i v6.0.3 -t esp32s3"; exit 1; fi
 
+fw-size: fw-build
+	@bash -c '. "$(IDF_ACTIVATE)" >/dev/null 2>&1; cd firmware && idf.py size'
+
 mw-test:
 	cd middleware && npm run typecheck && npm test
+
+docs-check:
+	$(PY) tools/check_docs.py
+
+harness-test:
+	$(PY) .claude/hooks/test_guarda.py
+	bash .githooks/test_commit_msg.sh
 
 release-print: cad-build
 	@test -n "$(V)" || (echo "use: make release-print V=v0.2" && exit 1)
