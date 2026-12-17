@@ -30,6 +30,7 @@ LABELS=(
   'bancada|fbca04|o critério final é uma medida no robô; o dono fecha'
   'espera-hardware|cfd3d7|não dá para começar sem peça ou impressora'
   'decisao|ff7b72|o dono escolhe antes de implementar'
+  'dono|0e8a16|tarefa manual do dono: compra, medida, impressão; agente não pega'
   'epic|3e4b9e|agrupador: as filhas entram como sub-issue'
 )
 

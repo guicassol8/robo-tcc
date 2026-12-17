@@ -28,6 +28,7 @@ A lista que existe no GitHub sai de `tools/gh-labels.sh`. Label nova entra na ta
 | natureza | `bug`, `enhancement`, `documentation`, `infra`, `pesquisa` | ao menos uma |
 | tamanho | `tam-p`, `tam-m`, `tam-g` | uma, posta quando a issue é planejada |
 | hardware | `bancada`, `espera-hardware` | ver "Bancada" abaixo |
+| dono | `dono` | tarefa manual do dono (compra, medida, impressão, arena); agente não pega |
 | decisão | `decisao` | o dono precisa escolher antes de alguém implementar |
 | estrutura | `epic` | só no agrupador; as filhas entram como sub-issue |
 
@@ -80,7 +81,7 @@ O agente não tem o robô. Nada que dependa de hardware real é dado como pronto
 
 Uma issue está READY quando:
 1. está aberta, tem prioridade e não é `epic`;
-2. não tem `decisao` nem `espera-hardware`;
+2. não tem `decisao`, `espera-hardware` nem `dono`;
 3. todo `blockedBy` está fechado;
 4. não tem PR aberto nem branch remota `task/<n>-*`.
 

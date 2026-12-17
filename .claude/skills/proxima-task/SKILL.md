@@ -11,7 +11,7 @@ allowed-tools:
 
 Regra completa em `docs/fluxo.md`, "Escolher a próxima".
 
-1. Abertas, sem `epic`, `decisao` nem `espera-hardware`:
+1. Abertas, sem `epic`, `decisao`, `espera-hardware` nem `dono`:
    `gh issue list --state open --limit 200 --json number,title,labels,milestone`
 2. Para cada candidata, bloqueios ainda abertos (o `totalCount` conta os fechados também):
    `gh api graphql -f query='{repository(owner:"{owner}",name:"{repo}"){issue(number:N){blockedBy(first:20){nodes{number state}}}}}'`
