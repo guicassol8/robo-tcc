@@ -52,7 +52,7 @@ Lista completa e medidas em [`hardware/components.yaml`](hardware/components.yam
 
 ## Desenvolvimento com agentes
 
-O repositório foi organizado para ser editado com Claude Code: [`CLAUDE.md`](CLAUDE.md) na raiz e por pasta, skills em [`.claude/skills/`](.claude/skills/) e servidores MCP em [`.mcp.json`](.mcp.json) ([build123d-mcp](https://github.com/pzfreo/build123d-mcp) para CAD, [ESP-IDF Tools MCP](https://developer.espressif.com/blog/2026/04/esp-idf-tools-mcp-server/) para o firmware). Toda mudança termina em `make check`.
+O repositório foi organizado para ser editado com Claude Code: [`AGENTS.md`](AGENTS.md) na raiz e por pasta (o `CLAUDE.md` só importa ele), skills em [`.claude/skills/`](.claude/skills/) e servidores MCP em [`.mcp.json`](.mcp.json) ([build123d-mcp](https://github.com/pzfreo/build123d-mcp) para CAD, [ESP-IDF Tools MCP](https://developer.espressif.com/blog/2026/04/esp-idf-tools-mcp-server/) para o firmware). Toda mudança termina em `make check`.
 
 ## Licença
 
