@@ -1,0 +1,17 @@
+# Atualização mensal e agrupada; o ESP-IDF do CI se atualiza à mão (ADR 0015).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    groups: {actions: {patterns: ["*"]}}
+  - package-ecosystem: npm
+    directory: /middleware
+    schedule: {interval: monthly}
+    cooldown: {default-days: 7}
+    groups: {npm: {patterns: ["*"], update-types: [minor, patch]}}
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: monthly}
+    cooldown: {default-days: 7}
+    groups: {python: {patterns: ["*"], update-types: [minor, patch]}}
