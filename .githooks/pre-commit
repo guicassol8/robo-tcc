@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Roda o make check inteiro (~5 s). Falhou: conserte, nunca --no-verify.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+make -s check >/tmp/robo-tcc-pre-commit.log 2>&1 || {
+  tail -30 /tmp/robo-tcc-pre-commit.log
+  echo "pre-commit: make check reprovou (log completo em /tmp/robo-tcc-pre-commit.log)"
+  exit 1
+}

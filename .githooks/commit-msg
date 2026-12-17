@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Valida a primeira linha da mensagem (AGENTS.md, "Commits"). Regra sem checker não existe.
+set -u
+export LC_ALL=C.UTF-8
+assunto="$(head -n1 "$1")"
+
+case "$assunto" in
+  Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+areas='protocol|hardware|cad|print|firmware|camera|middleware|experiments|tools|docs|harness|ci|build'
+padrao="^($areas): [^ ].*[^.]$"
+# A descrição começa minúscula; nome de arquivo ou sigla (AGENTS.md, PSRAM) pode vir no começo.
+primeira="${assunto#*: }"; primeira="${primeira%% *}"
+
+if [ "${#assunto}" -gt 72 ] || ! [[ "$assunto" =~ $padrao ]] || [[ "$primeira" =~ ^[[:upper:]][[:lower:]]+$ ]]; then
+  printf 'commit-msg: mensagem fora do formato (AGENTS.md):\n  %s\n\n' "$assunto"
+  printf '  formato: <área>: <descrição no imperativo, minúscula, sem ponto final>\n'
+  printf '  áreas:   %s\n' "${areas//|/ }"
+  printf '  até 72 caracteres. Ex.: cad: adiciona suporte da câmera\n'
+  exit 1
+fi
