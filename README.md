@@ -36,12 +36,13 @@ Fase 0 (setup). Veja [docs/roadmap.md](docs/roadmap.md).
 
 ## Começar
 
-Requisitos: Python 3.12+, Node 22+, gcc. Para o firmware: ESP-IDF v6.0 (instalador EIM).
+Requisitos: Python 3.12+, Node 22+, gcc. Para o firmware: ESP-IDF v6.0.3 pelo instalador EIM (`eim install -i v6.0.3 -t esp32s3`).
 
 ```
-make setup   # dependências
-make check   # protocolo, pinagem, testes do epoch, middleware e checks do CAD
-make cad     # STLs em cad/out/ e renders em cad/renders/
+make setup     # .venv, dependências Node e hooks do git
+make check     # protocolo, pinagem, testes do epoch, middleware, CAD e harness (~5 s)
+make fw-build  # compila o firmware
+make cad       # STLs em cad/out/ e renders em cad/renders/
 ```
 
 ## Hardware
@@ -52,7 +53,7 @@ Lista completa e medidas em [`hardware/components.yaml`](hardware/components.yam
 
 ## Desenvolvimento com agentes
 
-O repositório foi organizado para ser editado com Claude Code: [`AGENTS.md`](AGENTS.md) na raiz e por pasta (o `CLAUDE.md` só importa ele), skills em [`.claude/skills/`](.claude/skills/) e servidores MCP em [`.mcp.json`](.mcp.json) ([build123d-mcp](https://github.com/pzfreo/build123d-mcp) para CAD, [ESP-IDF Tools MCP](https://developer.espressif.com/blog/2026/04/esp-idf-tools-mcp-server/) para o firmware). Toda mudança termina em `make check`.
+O repositório foi organizado para ser editado com Claude Code. [`AGENTS.md`](AGENTS.md) na raiz e por pasta (o `CLAUDE.md` só importa ele), o processo em [`docs/fluxo.md`](docs/fluxo.md) (issue, branch, PR, bancada), skills em [`.claude/skills/`](.claude/skills/), um hook que barra edição de arquivo gerado e force push, e hooks do git que rodam `make check` em todo commit. Servidores MCP em [`.mcp.json`](.mcp.json): [build123d-mcp](https://github.com/pzfreo/build123d-mcp) para CAD e [ESP-IDF Tools MCP](https://developer.espressif.com/blog/2026/04/esp-idf-tools-mcp-server/) para o firmware.
 
 ## Licença
 
