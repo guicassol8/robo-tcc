@@ -18,5 +18,6 @@
 | [0014](0014-camera-em-modulo-separado-so-foto-sob-demanda.md) | 2026-12-05 | Câmera em módulo separado, só foto sob demanda |
 | [0015](0015-monorepo-publico-com-esp-idf-v6-0.md) | 2026-12-17 | Monorepo público com ESP-IDF v6.0 |
 | [0016](0016-protocolo-como-fonte-unica-em-json-schema.md) | 2026-12-17 | Protocolo como fonte única em JSON Schema |
+| [0017](0017-placa-devkitc-1-n8r8-e-bateria-18650.md) | 2026-12-17 | Placa ESP32-S3-DevKitC-1 N8R8 e bateria 18650 |
 
 Nova decisão: copie o formato, próximo número, status `aceita` ou `proposta`. Decisão revertida: status `substituída por NNNN`, nunca apague.
