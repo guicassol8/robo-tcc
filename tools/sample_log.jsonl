@@ -1,0 +1,11 @@
+{"ts_host_ms": 1000.0, "dir": "rx", "msg": {"type": "hello", "t_us": 1204, "fw": "0.1.0+a1b2c3d", "params": {"wheel_d_mm": 34.0, "track_mm": 87.0, "ticks_per_rev": 4200, "stop_cm": 15, "loop_hz": 100, "state_hz": 20}}}
+{"ts_host_ms": 1050.0, "dir": "rx", "msg": {"type": "state", "t_us": 18234567, "epoch": 17, "fsm": "EXEC", "cmd": "c41", "dist_cm": {"front": 42, "left": 18, "right": 90}, "odom": {"x_cm": 120.5, "y_cm": 33.0, "theta_deg": 87.0}, "enc": {"left": 41230, "right": 41187}, "vel_cms": {"left": 9.8, "right": 10.1, "target": 10.0}, "bumper": {"left": false, "right": false}, "bat_mv": 3910, "loop_us": {"avg": 412, "max": 690}}}
+{"ts_host_ms": 1100.0, "dir": "tx", "msg": {"type": "cmd", "id": "c41", "observed_epoch": 17, "origin": "llm", "action": "move", "params": {"dist_cm": 80, "deg": 0}}}
+{"ts_host_ms": 1150.0, "dir": "rx", "msg": {"type": "ack", "t_us": 18240012, "id": "c41", "epoch": 17}}
+{"ts_host_ms": 1200.0, "dir": "rx", "msg": {"type": "stop", "epoch": 18, "reason": "OBSTACLE_FRONT", "trigger_cm": 14, "t_detect_us": 18454870, "t_motor_off_us": 18454911, "t_wheels_still_us": 18521300}}
+{"ts_host_ms": 1250.0, "dir": "rx", "msg": {"type": "aborted", "t_us": 18455103, "id": "c41", "epoch": 18, "reason": "OBSTACLE_FRONT", "done_cm": 31.2, "done_deg": 0}}
+{"ts_host_ms": 1300.0, "dir": "tx", "msg": {"type": "cmd", "id": "c41", "observed_epoch": 17, "origin": "llm", "action": "move", "params": {"dist_cm": 80, "deg": 0}}}
+{"ts_host_ms": 1350.0, "dir": "rx", "msg": {"type": "nack", "t_us": 18240012, "id": "c42", "reason": "STALE_EPOCH", "expected": 18, "received": 17, "state": {"type": "state", "t_us": 18234567, "epoch": 18, "fsm": "BLOCKED", "cmd": "", "dist_cm": {"front": 42, "left": 18, "right": 90}, "odom": {"x_cm": 120.5, "y_cm": 33.0, "theta_deg": 87.0}, "enc": {"left": 41230, "right": 41187}, "vel_cms": {"left": 9.8, "right": 10.1, "target": 10.0}, "bumper": {"left": false, "right": false}, "bat_mv": 3910, "loop_us": {"avg": 412, "max": 690}}}}
+{"ts_host_ms": 1400.0, "dir": "rx", "msg": {"type": "contact", "t_us": 18530044, "side": "left", "epoch": 18, "fsm": "BLOCKED"}}
+{"ts_host_ms": 1450.0, "dir": "tx", "msg": {"type": "ping", "seq": 812}}
+{"ts_host_ms": 1500.0, "dir": "rx", "msg": {"type": "pong", "t_us": 19100230, "seq": 812}}

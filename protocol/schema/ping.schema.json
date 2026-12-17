@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/ping.schema.json",
+  "title": "ping",
+  "description": "Medição de latência e sincronização de relógio",
+  "x-direction": "host->robot",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ping"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-c-type": "uint32_t"
+    }
+  },
+  "required": [
+    "type",
+    "seq"
+  ],
+  "additionalProperties": false
+}

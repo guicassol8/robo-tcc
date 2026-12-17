@@ -1,0 +1,11 @@
+{
+  "type": "cmd",
+  "id": "c41",
+  "observed_epoch": 17,
+  "origin": "llm",
+  "action": "move",
+  "params": {
+    "dist_cm": 80,
+    "deg": 0
+  }
+}

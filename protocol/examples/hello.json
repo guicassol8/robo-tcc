@@ -1,0 +1,13 @@
+{
+  "type": "hello",
+  "t_us": 1204,
+  "fw": "0.1.0+a1b2c3d",
+  "params": {
+    "wheel_d_mm": 34.0,
+    "track_mm": 87.0,
+    "ticks_per_rev": 4200,
+    "stop_cm": 15,
+    "loop_hz": 100,
+    "state_hz": 20
+  }
+}

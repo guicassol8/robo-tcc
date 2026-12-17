@@ -1,0 +1,58 @@
+PY ?= python3
+V ?=
+
+.PHONY: setup check cad cad-build cad-check renders coupons protocol protocol-check pins pins-check fw-test fw-build mw-test release-print
+
+setup:
+	$(PY) -m pip install -r requirements.txt
+	cd middleware && npm ci
+
+check: protocol-check pins-check fw-test mw-test cad-check
+
+cad: cad-build cad-check renders
+
+cad-build:
+	$(PY) cad/build.py
+
+cad-check:
+	$(PY) cad/checks.py
+
+renders: cad-build
+	$(PY) cad/render.py
+
+coupons:
+	$(PY) cad/build.py --coupons
+
+protocol:
+	$(PY) protocol/gen.py
+
+protocol-check:
+	$(PY) protocol/gen.py --check
+
+pins:
+	$(PY) tools/pinout.py
+
+pins-check:
+	$(PY) tools/pinout.py --check
+
+fw-test:
+	mkdir -p build
+	gcc -std=c11 -Wall -Wextra -Werror \
+		-Ifirmware/components/protocol/include -Ifirmware/components/epoch/include \
+		firmware/components/epoch/epoch.c firmware/test_host/test_epoch.c -o build/test_epoch
+	./build/test_epoch
+
+fw-build:
+	cd firmware && idf.py set-target esp32s3 && idf.py build
+
+mw-test:
+	cd middleware && npm run typecheck && npm test
+
+release-print: cad-build
+	@test -n "$(V)" || (echo "use: make release-print V=v0.2" && exit 1)
+	mkdir -p print/$(V)
+	cp cad/out/print_*.stl print/$(V)/
+	cp third_party/mdd32-bot/MDD32_Bot-Wheel.stl print/$(V)/mdd32_roda.stl
+	cp third_party/mdd32-bot/MDD32_Bot-Tire.stl print/$(V)/mdd32_pneu_TPU.stl
+	cp cad/renders/mesas_a1mini.png print/$(V)/
+	@echo "liberado em print/$(V); escreva print/$(V)/README.md com o que mudou"

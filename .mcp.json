@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "build123d": {
+      "command": "uvx",
+      "args": ["build123d-mcp"]
+    },
+    "esp-idf": {
+      "command": "eim",
+      "args": ["run", "idf.py mcp-server"]
+    }
+  }
+}

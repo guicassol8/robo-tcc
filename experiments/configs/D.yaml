@@ -1,0 +1,6 @@
+nome: D
+descricao: Epoch + recuperação pelo Sistema 1
+epoch: true
+checagem_pre_execucao: false
+recuperacao: fast_decider
+decisor: kev_finetuned

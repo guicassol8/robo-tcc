@@ -1,0 +1,9 @@
+*.stl binary
+*.step binary
+*.FCStd binary
+*.png binary
+*.jpg binary
+*.3mf binary
+protocol.h linguist-generated=true
+types.ts linguist-generated=true
+board_pins.h linguist-generated=true

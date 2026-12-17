@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/ack.schema.json",
+  "title": "ack",
+  "description": "Comando aceito",
+  "x-direction": "robot->host",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ack"
+    },
+    "t_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/cmd_id"
+    },
+    "epoch": {
+      "$ref": "common.schema.json#/$defs/epoch"
+    }
+  },
+  "required": [
+    "type",
+    "t_us",
+    "id",
+    "epoch"
+  ],
+  "additionalProperties": false
+}

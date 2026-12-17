@@ -1,0 +1,6 @@
+{
+  "type": "fault",
+  "t_us": 19000100,
+  "code": "TOF_I2C_TIMEOUT",
+  "sensor": "left"
+}

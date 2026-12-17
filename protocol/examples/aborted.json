@@ -1,0 +1,9 @@
+{
+  "type": "aborted",
+  "t_us": 18455103,
+  "id": "c41",
+  "epoch": 18,
+  "reason": "OBSTACLE_FRONT",
+  "done_cm": 31.2,
+  "done_deg": 0
+}

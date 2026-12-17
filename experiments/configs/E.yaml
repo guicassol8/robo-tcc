@@ -1,0 +1,6 @@
+nome: E — Completa
+descricao: Epoch + checagem pré-execução + recuperação pelo Sistema 1
+epoch: true
+checagem_pre_execucao: true
+recuperacao: fast_decider
+decisor: kev_finetuned

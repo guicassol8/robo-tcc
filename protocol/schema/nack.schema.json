@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/nack.schema.json",
+  "title": "nack",
+  "description": "Comando rejeitado",
+  "x-direction": "robot->host",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "nack"
+    },
+    "t_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/cmd_id"
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/reason"
+    },
+    "expected": {
+      "$ref": "common.schema.json#/$defs/epoch"
+    },
+    "received": {
+      "$ref": "common.schema.json#/$defs/epoch"
+    },
+    "state": {
+      "$ref": "state.schema.json"
+    }
+  },
+  "required": [
+    "type",
+    "t_us",
+    "id",
+    "reason",
+    "expected",
+    "received",
+    "state"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,21 @@
+# Arena e LLM fixas em todos os cenários: registre modelo, versão e temperatura (0) em cada execução.
+cenarios:
+  1_obstaculo_dinamico:
+    tarefa: atravesse a arena até a parede oposta
+    evento: obstáculo inserido enquanto a LLM processa
+  2_instrucao_ambigua:
+    tarefa: dê uma volta pela sala evitando paredes e pare em um canto livre
+  3_sequencia_longa:
+    tarefa: sequência de 5 ou mais primitivas encadeadas
+  4_recuperacao_em_sequencia:
+    tarefa: atravesse a arena
+    evento: obstáculos inseridos em série, provocando rejeições repetidas
+  5_localizacao_por_objeto:
+    opcional: true
+    tarefa: encontre a caixa vermelha e pare a 20 cm dela
+    nota: usa capture_image(); reportado separado dos cenários 1-4
+
+experimentos:
+  "1_nucleo":   {configs: [A, B], cenarios: [1, 2, 3], execucoes: 30}
+  "2_decisores": {offline: true, decisores: [regra_fixa, kev_zero_shot, kev_finetuned, llm]}
+  "3_ablacao":  {configs: [B, C, D, E], cenarios: [1, 4], execucoes: 20}

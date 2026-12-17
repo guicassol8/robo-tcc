@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+cad/out/
+node_modules/
+middleware/dist/
+experiments/results/raw/
+.env
+.env.*
+.DS_Store
+*.3mf.bak

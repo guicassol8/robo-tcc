@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/aborted.schema.json",
+  "title": "aborted",
+  "description": "Comando interrompido durante a execução",
+  "x-direction": "robot->host",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "aborted"
+    },
+    "t_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/cmd_id"
+    },
+    "epoch": {
+      "$ref": "common.schema.json#/$defs/epoch"
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/reason"
+    },
+    "done_cm": {
+      "type": "number"
+    },
+    "done_deg": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "type",
+    "t_us",
+    "id",
+    "epoch",
+    "reason",
+    "done_cm",
+    "done_deg"
+  ],
+  "additionalProperties": false
+}

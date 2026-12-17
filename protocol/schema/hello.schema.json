@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/hello.schema.json",
+  "title": "hello",
+  "description": "Enviado no boot e a cada reconexão",
+  "x-direction": "robot->host",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "hello"
+    },
+    "t_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "fw": {
+      "type": "string",
+      "maxLength": 31
+    },
+    "params": {
+      "type": "object",
+      "x-name": "hello_params",
+      "properties": {
+        "wheel_d_mm": {
+          "type": "number"
+        },
+        "track_mm": {
+          "type": "number"
+        },
+        "ticks_per_rev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "x-c-type": "uint32_t"
+        },
+        "stop_cm": {
+          "type": "number"
+        },
+        "loop_hz": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "x-c-type": "uint32_t"
+        },
+        "state_hz": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "x-c-type": "uint32_t"
+        }
+      },
+      "required": [
+        "wheel_d_mm",
+        "track_mm",
+        "ticks_per_rev",
+        "stop_cm",
+        "loop_hz",
+        "state_hz"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "t_us",
+    "fw",
+    "params"
+  ],
+  "additionalProperties": false
+}

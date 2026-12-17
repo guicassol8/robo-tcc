@@ -1,0 +1,6 @@
+nome: C
+descricao: Epoch + checagem pré-execução pelo Sistema 1
+epoch: true
+checagem_pre_execucao: true
+recuperacao: llm
+decisor: kev_finetuned

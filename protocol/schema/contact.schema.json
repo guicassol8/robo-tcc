@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/contact.schema.json",
+  "title": "contact",
+  "description": "Bumper acionado (colisão)",
+  "x-direction": "robot->host",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "contact"
+    },
+    "t_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "side": {
+      "$ref": "common.schema.json#/$defs/side"
+    },
+    "epoch": {
+      "$ref": "common.schema.json#/$defs/epoch"
+    },
+    "fsm": {
+      "$ref": "common.schema.json#/$defs/fsm_state"
+    }
+  },
+  "required": [
+    "type",
+    "t_us",
+    "side",
+    "epoch",
+    "fsm"
+  ],
+  "additionalProperties": false
+}

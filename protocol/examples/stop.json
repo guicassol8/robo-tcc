@@ -1,0 +1,9 @@
+{
+  "type": "stop",
+  "epoch": 18,
+  "reason": "OBSTACLE_FRONT",
+  "trigger_cm": 14,
+  "t_detect_us": 18454870,
+  "t_motor_off_us": 18454911,
+  "t_wheels_still_us": 18521300
+}

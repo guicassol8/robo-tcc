@@ -1,0 +1,5 @@
+nome: A — Baseline
+descricao: LLM emite comandos direto; robô espera bloqueado entre chamadas; sem epoch
+epoch: false
+checagem_pre_execucao: false
+recuperacao: llm_bloqueante

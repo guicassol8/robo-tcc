@@ -1,0 +1,35 @@
+{
+  "type": "state",
+  "t_us": 18234567,
+  "epoch": 17,
+  "fsm": "EXEC",
+  "cmd": "c41",
+  "dist_cm": {
+    "front": 42,
+    "left": 18,
+    "right": 90
+  },
+  "odom": {
+    "x_cm": 120.5,
+    "y_cm": 33.0,
+    "theta_deg": 87.0
+  },
+  "enc": {
+    "left": 41230,
+    "right": 41187
+  },
+  "vel_cms": {
+    "left": 9.8,
+    "right": 10.1,
+    "target": 10.0
+  },
+  "bumper": {
+    "left": false,
+    "right": false
+  },
+  "bat_mv": 3910,
+  "loop_us": {
+    "avg": 412,
+    "max": 690
+  }
+}

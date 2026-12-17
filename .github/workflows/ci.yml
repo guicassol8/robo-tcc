@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: middleware/package-lock.json
+      - run: python -m pip install -r requirements.txt
+      - run: npm ci
+        working-directory: middleware
+      - name: geradores em dia
+        run: make protocol-check pins-check
+      - name: lógica de epoch no host
+        run: make fw-test
+      - name: middleware
+        run: make mw-test
+      - name: CAD (build, checks, renders)
+        run: make cad
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cad-renders-e-stl
+          path: |
+            cad/renders/
+            cad/out/*.stl
+            cad/out/report.json
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v6.0
+          target: esp32s3
+          path: firmware

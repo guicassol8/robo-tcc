@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/state.schema.json",
+  "title": "state",
+  "description": "Estado completo, 20 Hz",
+  "x-direction": "robot->host",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "state"
+    },
+    "t_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "epoch": {
+      "$ref": "common.schema.json#/$defs/epoch"
+    },
+    "fsm": {
+      "$ref": "common.schema.json#/$defs/fsm_state"
+    },
+    "cmd": {
+      "type": "string",
+      "maxLength": 15,
+      "description": "Id do comando em execução, vazio se nenhum"
+    },
+    "dist_cm": {
+      "type": "object",
+      "x-name": "dist_cm",
+      "properties": {
+        "front": {
+          "type": "number"
+        },
+        "left": {
+          "type": "number"
+        },
+        "right": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "front",
+        "left",
+        "right"
+      ],
+      "additionalProperties": false,
+      "description": "Distâncias dos 3 ToF em cm"
+    },
+    "odom": {
+      "type": "object",
+      "x-name": "odom",
+      "properties": {
+        "x_cm": {
+          "type": "number"
+        },
+        "y_cm": {
+          "type": "number"
+        },
+        "theta_deg": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_cm",
+        "y_cm",
+        "theta_deg"
+      ],
+      "additionalProperties": false
+    },
+    "enc": {
+      "type": "object",
+      "x-name": "enc",
+      "properties": {
+        "left": {
+          "type": "integer",
+          "x-c-type": "int32_t"
+        },
+        "right": {
+          "type": "integer",
+          "x-c-type": "int32_t"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "additionalProperties": false,
+      "description": "Contagem bruta dos encoders"
+    },
+    "vel_cms": {
+      "type": "object",
+      "x-name": "vel_cms",
+      "properties": {
+        "left": {
+          "type": "number"
+        },
+        "right": {
+          "type": "number"
+        },
+        "target": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "left",
+        "right",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "bumper": {
+      "type": "object",
+      "x-name": "bumper",
+      "properties": {
+        "left": {
+          "type": "boolean"
+        },
+        "right": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "bat_mv": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-c-type": "uint32_t"
+    },
+    "loop_us": {
+      "type": "object",
+      "x-name": "loop_us",
+      "properties": {
+        "avg": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "x-c-type": "uint32_t"
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "x-c-type": "uint32_t"
+        }
+      },
+      "required": [
+        "avg",
+        "max"
+      ],
+      "additionalProperties": false,
+      "description": "Tempo do laço de controle no core 1 desde o último state"
+    }
+  },
+  "required": [
+    "type",
+    "t_us",
+    "epoch",
+    "fsm",
+    "cmd",
+    "dist_cm",
+    "odom",
+    "enc",
+    "vel_cms",
+    "bumper",
+    "bat_mv",
+    "loop_us"
+  ],
+  "additionalProperties": false
+}

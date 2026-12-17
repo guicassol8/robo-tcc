@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/fault.schema.json",
+  "title": "fault",
+  "description": "Erro de hardware",
+  "x-direction": "robot->host",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "fault"
+    },
+    "t_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "code": {
+      "$ref": "common.schema.json#/$defs/fault_code"
+    },
+    "sensor": {
+      "$ref": "common.schema.json#/$defs/sensor"
+    }
+  },
+  "required": [
+    "type",
+    "t_us",
+    "code",
+    "sensor"
+  ],
+  "additionalProperties": false
+}

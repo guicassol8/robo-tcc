@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/pong.schema.json",
+  "title": "pong",
+  "description": "Resposta a ping",
+  "x-direction": "robot->host",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "pong"
+    },
+    "t_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-c-type": "uint32_t"
+    }
+  },
+  "required": [
+    "type",
+    "t_us",
+    "seq"
+  ],
+  "additionalProperties": false
+}

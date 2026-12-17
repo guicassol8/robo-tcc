@@ -1,0 +1,17 @@
+impressora: Bambu Lab A1 mini
+mesa_mm: [180, 180, 180]
+bico_mm: 0.4
+margem_mesa_mm: 2.0
+
+# Compensação somada ao diâmetro nominal de todo furo.
+# Calibre imprimindo cad/coupons (make coupons) e medindo qual furo
+# aceita o parafuso com a folga desejada. 0.2 é ponto de partida comum em PLA.
+compensacao_furo_mm: 0.2
+calibrado: false
+
+# Folga somada a bolsos de encaixe (ex.: caixa do N20).
+folga_encaixe_mm: 0.2
+
+materiais:
+  estrutura: PLA ou PETG, camada 0.2 mm, 3 paredes, 20% (base 25% gyroid)
+  pneus: TPU 95A pela bobina externa (AMS lite não alimenta TPU)

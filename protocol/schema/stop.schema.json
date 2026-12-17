@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/stop.schema.json",
+  "title": "stop",
+  "description": "Toda parada por evento de segurança; mede reação e frenagem",
+  "x-direction": "robot->host",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "stop"
+    },
+    "epoch": {
+      "$ref": "common.schema.json#/$defs/epoch"
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/reason"
+    },
+    "trigger_cm": {
+      "type": "number"
+    },
+    "t_detect_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "t_motor_off_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    },
+    "t_wheels_still_us": {
+      "$ref": "common.schema.json#/$defs/t_us"
+    }
+  },
+  "required": [
+    "type",
+    "epoch",
+    "reason",
+    "trigger_cm",
+    "t_detect_us",
+    "t_motor_off_us",
+    "t_wheels_still_us"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,5 @@
+nome: B — Núcleo
+descricao: Preempção por epoch; recuperação feita pela LLM
+epoch: true
+checagem_pre_execucao: false
+recuperacao: llm

@@ -1,0 +1,58 @@
+# Medidas dos componentes comprados, em mm.
+# status: nominal = datasheet/anúncio, ainda não conferido
+#         medido  = medido com paquímetro no componente real (anote a data)
+# O CAD (cad/params.py) lê este arquivo. Ao medir algo, troque o valor E o status.
+
+motor_n20:
+  descricao: N20 1:150, 6 V, encoder Hall 7 PPR
+  largura: {valor: 12.0, status: nominal}
+  altura: {valor: 10.0, status: nominal}
+  comprimento_com_encoder: {valor: 37.0, status: nominal}
+  eixo_diametro: {valor: 3.0, status: nominal}
+  eixo_comprimento: {valor: 10.0, status: nominal}
+  ppr_encoder: {valor: 7, status: nominal}
+  reducao: {valor: 150, status: nominal}
+
+suporte_n20:
+  descricao: suporte metálico comercial para N20
+  espacamento_furos: {valor: 18.0, status: nominal}
+  recuo_furos_da_caixa: {valor: 4.5, status: nominal}
+  parafuso: M2
+
+roda_mdd32:
+  descricao: roda + pneu do mdd32-bot (third_party/mdd32-bot)
+  diametro_pneu: {valor: 34.0, status: nominal}
+  largura: {valor: 9.0, status: nominal}
+
+bateria:
+  descricao: 1x 18650 em suporte simples
+  comprimento: {valor: 77.0, status: nominal}
+  largura: {valor: 21.0, status: nominal}
+  altura: {valor: 19.0, status: nominal}
+
+vl53l0x:
+  descricao: módulo breakout VL53L0X
+  largura: {valor: 25.0, status: nominal}
+  altura: {valor: 10.7, status: nominal}
+  espessura: {valor: 3.0, status: nominal}
+
+microchave:
+  descricao: microchave com haste
+  comprimento: {valor: 20.0, status: nominal}
+  largura: {valor: 6.4, status: nominal}
+  altura: {valor: 10.0, status: nominal}
+  espacamento_furos: {valor: 9.5, status: nominal}
+
+espacador_m3:
+  altura: {valor: 30.0, status: nominal}
+  diametro_externo: {valor: 5.5, status: nominal}
+
+esp32_s3_devkitc:
+  descricao: ESP32-S3-DevKitC-1 (placa ainda em aberto, ver docs/roadmap.md)
+  comprimento: {valor: 63.0, status: nominal}
+  largura: {valor: 25.5, status: nominal}
+
+xiao_esp32s3_sense:
+  descricao: módulo da câmera
+  comprimento: {valor: 21.0, status: nominal}
+  largura: {valor: 17.8, status: nominal}

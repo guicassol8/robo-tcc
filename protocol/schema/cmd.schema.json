@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/cmd.schema.json",
+  "title": "cmd",
+  "description": "Comando para a camada reativa",
+  "x-direction": "host->robot",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "cmd"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/cmd_id"
+    },
+    "observed_epoch": {
+      "$ref": "common.schema.json#/$defs/epoch"
+    },
+    "origin": {
+      "$ref": "common.schema.json#/$defs/origin"
+    },
+    "action": {
+      "$ref": "common.schema.json#/$defs/action"
+    },
+    "params": {
+      "type": "object",
+      "x-name": "cmd_params",
+      "properties": {
+        "dist_cm": {
+          "type": "number"
+        },
+        "deg": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "dist_cm",
+        "deg"
+      ],
+      "additionalProperties": false,
+      "description": "move usa dist_cm, turn usa deg, stop ignora ambos (envie 0)"
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "observed_epoch",
+    "origin",
+    "action",
+    "params"
+  ],
+  "additionalProperties": false
+}

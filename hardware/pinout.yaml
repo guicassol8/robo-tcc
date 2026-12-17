@@ -1,0 +1,29 @@
+# Pinagem do ESP32-S3-DevKitC-1 (proposta, ainda não testada na bancada).
+# Fonte única: tools/pinout.py valida estas regras e gera
+# firmware/components/board/include/board_pins.h.
+#   make pins        valida e gera
+#   make pins-check  só valida (CI)
+# Regras do ESP32-S3 aplicadas pelo validador:
+#   - proibidos: 19/20 (USB-JTAG), 26-37 (flash e PSRAM octal), 43/44 (console UART0)
+#   - strapping 0, 3, 45, 46: proibidos para saída e entrada de sensor
+#   - analógico só em ADC1 (GPIO1-10); ADC2 conflita com o Wi-Fi
+placa: ESP32-S3-DevKitC-1 (N8R8)
+
+pinos:
+  i2c_sda:          {gpio: 8,  uso: I2C dos 3 VL53L0X}
+  i2c_scl:          {gpio: 9,  uso: I2C dos 3 VL53L0X}
+  tof_xshut_front:  {gpio: 10, uso: XSHUT do ToF 0 graus}
+  tof_xshut_left:   {gpio: 11, uso: XSHUT do ToF -45 graus}
+  tof_xshut_right:  {gpio: 12, uso: XSHUT do ToF +45 graus}
+  motor_l_in1:      {gpio: 4,  uso: DRV8833 AIN1 (PWM LEDC)}
+  motor_l_in2:      {gpio: 5,  uso: DRV8833 AIN2 (PWM LEDC)}
+  motor_r_in1:      {gpio: 6,  uso: DRV8833 BIN1 (PWM LEDC)}
+  motor_r_in2:      {gpio: 7,  uso: DRV8833 BIN2 (PWM LEDC)}
+  enc_l_a:          {gpio: 15, uso: encoder esquerdo A (PCNT)}
+  enc_l_b:          {gpio: 16, uso: encoder esquerdo B (PCNT)}
+  enc_r_a:          {gpio: 17, uso: encoder direito A (PCNT)}
+  enc_r_b:          {gpio: 18, uso: encoder direito B (PCNT)}
+  bumper_l:         {gpio: 14, uso: microchave esquerda, pull-up interno, ativo em 0}
+  bumper_r:         {gpio: 21, uso: microchave direita, pull-up interno, ativo em 0}
+  bat_adc:          {gpio: 1,  uso: tensão da bateria via divisor 1:2, ADC1_CH0, analogico: true}
+  status_led:       {gpio: 48, uso: LED RGB da placa (GPIO38 na revisão v1.1 da DevKitC-1)}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-tcc.example/protocol/common.schema.json",
+  "title": "common",
+  "$defs": {
+    "fsm_state": {
+      "type": "string",
+      "enum": [
+        "IDLE",
+        "EXEC",
+        "BLOCKED",
+        "ESTOP"
+      ],
+      "description": "Estado da FSM da camada reativa"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "STALE_EPOCH",
+        "BUSY",
+        "OBSTACLE_FRONT",
+        "OBSTACLE_LEFT",
+        "OBSTACLE_RIGHT",
+        "ODOM_LOST",
+        "CMD_TIMEOUT",
+        "ESTOP",
+        "BUMPER",
+        "INVALID"
+      ],
+      "description": "Motivo de rejeição, aborto ou parada"
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "llm",
+        "fast_decider",
+        "manual"
+      ],
+      "description": "Camada que gerou o comando"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "move",
+        "turn",
+        "stop"
+      ]
+    },
+    "side": {
+      "type": "string",
+      "enum": [
+        "left",
+        "right"
+      ]
+    },
+    "fault_code": {
+      "type": "string",
+      "enum": [
+        "TOF_I2C_TIMEOUT",
+        "ENCODER_STALL",
+        "BROWNOUT",
+        "WATCHDOG"
+      ]
+    },
+    "sensor": {
+      "type": "string",
+      "enum": [
+        "front",
+        "left",
+        "right",
+        "encoder_left",
+        "encoder_right",
+        "battery",
+        "none"
+      ]
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-c-type": "uint32_t",
+      "description": "world_epoch: contador monotônico mantido só pelo ESP32"
+    },
+    "t_us": {
+      "type": "integer",
+      "minimum": 0,
+      "x-c-type": "uint64_t",
+      "description": "Relógio do ESP32 em µs desde o boot"
+    },
+    "cmd_id": {
+      "type": "string",
+      "maxLength": 15,
+      "description": "Id do comando, gerado pelo middleware"
+    }
+  }
+}
