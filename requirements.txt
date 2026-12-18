@@ -3,5 +3,5 @@ PyYAML>=6.0
 trimesh>=5.2
 matplotlib>=3.11
 scipy>=1.18
-numpy>=2.5
+numpy>=2.5.5
 shapely>=2.2
