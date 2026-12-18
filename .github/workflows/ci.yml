@@ -5,9 +5,17 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,12 +32,14 @@ jobs:
         working-directory: middleware
       - name: geradores em dia
         run: make protocol-check pins-check
-      - name: lógica de epoch no host
+      - name: lógica de epoch no host (ASan + UBSan)
         run: make fw-test
       - name: middleware
         run: make mw-test
       - name: CAD (build, checks, renders)
         run: make cad
+      - name: harness (instruções, guarda, commit-msg)
+        run: make docs-check harness-test
       - uses: actions/upload-artifact@v4
         with:
           name: cad-renders-e-stl
@@ -40,10 +50,26 @@ jobs:
 
   firmware:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Mesma versão do ESP-IDF da máquina do dono (ADR 0015). Atualize à mão.
+    container: espressif/idf:v6.0.3
     steps:
       - uses: actions/checkout@v4
-      - uses: espressif/esp-idf-ci-action@v1
-        with:
-          esp_idf_version: v6.0
-          target: esp32s3
-          path: firmware
+      - name: build e tamanho
+        working-directory: firmware
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          . "$IDF_PATH/export.sh" >/dev/null
+          idf.py build
+          { echo '### Tamanho do firmware'; echo '```'; idf.py size; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  # Único check exigido pela proteção da main: soma os outros, mesmo quando um é pulado.
+  ci-ok:
+    if: always()
+    needs: [check, firmware]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "check=${{ needs.check.result }} firmware=${{ needs.firmware.result }}"
+          [ "${{ needs.check.result }}" = success ] && [ "${{ needs.firmware.result }}" = success ]

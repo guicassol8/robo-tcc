@@ -1,0 +1,57 @@
+name: Tarefa
+description: Uma tarefa do roadmap, um bug ou um estudo. Formato do docs/fluxo.md.
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      multiple: true
+      options: [firmware, middleware, protocol, cad, hardware, camera, experiments, docs, harness]
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Por que importa e onde vive hoje (arquivo:linha).
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: O que está errado ou faltando; decisões já fechadas.
+    validations:
+      required: true
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critério de aceite
+      description: O que o agente verifica sozinho (comando, teste, check).
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: Depende de hardware?
+      options:
+        - "Não"
+        - "Sim, o critério final é medido na bancada (label bancada)"
+        - "Sim, não dá para começar sem peça ou impressora (label espera-hardware)"
+    validations:
+      required: true
+  - type: textarea
+    id: bancada
+    attributes:
+      label: Bancada
+      description: O que o dono mede, com instrumento e valor esperado ± tolerância.
+  - type: textarea
+    id: decisoes
+    attributes:
+      label: Decisões em aberto
+      description: Perguntas numeradas com opções; marque a recomendada.
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas de implementação
