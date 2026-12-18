@@ -1,5 +1,5 @@
 build123d==0.14.0
-PyYAML>=6.0
+PyYAML>=6.0.4
 trimesh>=5.2
 matplotlib>=3.11
 scipy>=1.18
