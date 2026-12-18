@@ -7,7 +7,7 @@
 
 | Item | Qtd. |
 | --- | --- |
-| ESP32-S3-DevKitC-1 (N8R8) | 1 |
+| ESP32-S3-DevKitC-1 (N8R8; confira no anúncio a revisão: LED RGB no GPIO48 ou no GPIO38) | 1 |
 | XIAO ESP32S3 Sense | 1 |
 | Motor N20 1:150, 6 V, encoder Hall | 2 |
 | Suporte metálico para N20 (furos M2) | 2 |

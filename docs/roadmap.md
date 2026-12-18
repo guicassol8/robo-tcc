@@ -18,8 +18,6 @@ Fases globais do projeto. O agente trabalha em uma fase por vez, na ordem, e só
 
 | Escolha | Recomendação atual | Alternativa |
 | --- | --- | --- |
-| Placa do robô | ESP32-S3-DevKitC-1 + módulos (DRV8833, carregador, regulador) | Placa do mdd32 modificada no KiCad, fabricada |
-| Bateria | 1× 18650 em suporte | LiPo plana |
 | Decisor alternativo | kev | Laya (encoder de 421M) |
 | Jev comercial | Fora da comparação | Comparar via a mesma interface `/v1/systemone` |
 | Onde roda a LLM | API remota | Modelo local via Ollama (plano B) |
@@ -39,3 +37,5 @@ Fases globais do projeto. O agente trabalha em uma fase por vez, na ordem, e só
 | Inferência no cluster da universidade | Descartada | Latência de rede; o cluster é só para treino |
 | Robô pronto ou kit smart car | Descartada | Sem ESP32 adequado ou sem encoder de resolução útil |
 | Chassi gerado por IA de malha 3D | Descartada | Sem precisão de furo e encaixe |
+| Placa do mdd32 modificada no KiCad | Trabalho futuro | A DevKitC-1 N8R8 com módulos atende sem fabricar placa (ADR 0017) |
+| LiPo plana | Descartada | A 18650 já cabe no chassi e o carregador 1S é comum (ADR 0017) |
